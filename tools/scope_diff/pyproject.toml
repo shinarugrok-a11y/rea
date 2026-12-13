@@ -1,0 +1,6 @@
+# Local settings for the self-contained scope-diff tool (not a package of the rea project).
+# Lint settings live in ruff.toml next to this file.
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

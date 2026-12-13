@@ -1,0 +1,9 @@
+# Hooks this repository publishes for the pre-commit framework.
+- id: scope-diff
+  name: scope-diff (zero-LLM AST task-scope check)
+  description: Fails the commit when staged files or Python symbols fall outside the task-scope file.
+  entry: tools/scope_diff/scope_diff_hook.py
+  language: script
+  pass_filenames: false
+  always_run: true
+  stages: [pre-commit]
