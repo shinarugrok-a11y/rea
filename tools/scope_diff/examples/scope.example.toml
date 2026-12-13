@@ -1,0 +1,23 @@
+# Task scope for one agent run. Copy to .scope.toml at the repository root
+# (or point SCOPE_DIFF_FILE / --scope at it). Do not commit it: the hook fails
+# the commit if the scope file itself is staged, so an agent cannot widen it.
+
+[scope]
+task = "Retry the Hopper bridge handshake once before giving up"
+
+# Whole files (fnmatch globs, repository-relative) the agent may change freely.
+files = [
+    "bridge/test_hopper_bridge.py",
+]
+
+# Individual symbols, written as "path.py::Qualified.name". Granting a class
+# also grants its methods; granting a method does not grant its siblings.
+symbols = [
+    "bridge/hopper_bridge.py::connect_with_retry",
+]
+
+# Files whose module-level code (imports, constants, top-level statements)
+# may change. Leave a file out to freeze its module-level code.
+module_level = [
+    "bridge/hopper_bridge.py",
+]

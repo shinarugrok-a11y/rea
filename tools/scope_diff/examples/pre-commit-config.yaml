@@ -1,0 +1,19 @@
+# Sample .pre-commit-config.yaml entries for the scope-diff hook.
+
+repos:
+  # Option 1: inside this repository, run the checked-in launcher directly.
+  - repo: local
+    hooks:
+      - id: scope-diff
+        name: scope-diff (zero-LLM AST task-scope check)
+        entry: python3 tools/scope_diff/scope_diff_hook.py
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]
+
+  # Option 2: from another repository, use the hook published in .pre-commit-hooks.yaml.
+  # - repo: https://github.com/shinarugrok-a11y/rea
+  #   rev: integrity-gate/scope-diff-hook
+  #   hooks:
+  #     - id: scope-diff
